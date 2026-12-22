@@ -57,6 +57,7 @@ export interface ExtensionSettings {
     videoQuality: FeatureSetting<string>;
     videoSpeed: SpeedSetting;
     theaterMode: ToggleSetting;
+    autoplay: FeatureSetting<boolean>;
     subtitlesPreference: SubtitlesPreferenceSetting;
     audioNormalizer: AudioNormalizerSetting;
     volume: VolumeSetting;

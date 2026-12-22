@@ -13,7 +13,8 @@ const scripts = [
   'volume/VolumeScript.js',
   'memberVideos/MembersFetchInterceptorScript.ts',
   'audioTrack/AudioTrackScript.js',
-  'theaterMode/TheaterModeScript.js'
+  'theaterMode/TheaterModeScript.js',
+  'autoplay/AutoplayScript.js'
 ];
 
 if (!fs.existsSync(outDir)) {

@@ -31,6 +31,10 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
     theaterMode: {
         enabled: false
     },
+    autoplay: {
+        enabled: false,
+        value: false
+    },
     subtitlesPreference: {
         enabled: false,
         value: 'original',

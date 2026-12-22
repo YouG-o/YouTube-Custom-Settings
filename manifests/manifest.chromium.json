@@ -48,7 +48,8 @@
         "dist/content/scripts/VolumeScript.js",
         "dist/content/scripts/MembersFetchInterceptorScript.js",
         "dist/content/scripts/AudioTrackScript.js",
-        "dist/content/scripts/TheaterModeScript.js"
+        "dist/content/scripts/TheaterModeScript.js",
+        "dist/content/scripts/AutoplayScript.js"
       ],
       "matches": [
         "*://*.youtube.com/*",

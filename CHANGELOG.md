@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Added a Theater Mode by Default toggle in the popup and settings page. Disabled by default.
+- Added an Autoplay setting in the popup and settings page, with Always Enabled and Always Disabled options for the next video. The setting is off by default.
 
 ## [1.15.0] - 2026-10-13
 

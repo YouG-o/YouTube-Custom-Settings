@@ -16,6 +16,7 @@ import { handleVolume } from "../content/volume/Volume";
 import { handleAudioTrack } from "../content/audioTrack/AudioTrack";
 import { handleDisableNumberShortcuts } from "../content/disableNumberShortcuts/DisableNumberShortcuts";
 import { handleTheaterMode } from "../content/theaterMode/TheaterMode";
+import { handleAutoplay } from "../content/autoplay/Autoplay";
 
 
 function applyVideoPlayerSettings(): void {
@@ -27,6 +28,7 @@ function applyVideoPlayerSettings(): void {
     currentSettings?.audioTrack.enabled && handleAudioTrack();
     handleDisableNumberShortcuts();
     handleTheaterMode();
+    handleAutoplay();
 }
 
 function applySubtitlesPreference(): void {

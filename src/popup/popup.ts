@@ -45,6 +45,9 @@ const hideShortsFeature = document.getElementById('hideShortsFeature') as HTMLIn
 const preventShortsLoopFeature = document.getElementById('preventShortsLoopFeature') as HTMLInputElement;
 const disableNumberShortcutsFeature = document.getElementById('disableNumberShortcutsFeature') as HTMLInputElement;
 const theaterModeFeature = document.getElementById('theaterModeFeature') as HTMLInputElement;
+const autoplayFeature = document.getElementById('autoplayFeature') as HTMLInputElement;
+const autoplaySelect = document.getElementById('autoplayMode') as HTMLSelectElement;
+const autoplayContainer = document.getElementById('autoplayContainer') as HTMLDivElement;
 const enableLogsFeature = document.getElementById('enableLogsFeature') as HTMLInputElement;
 
 // Custom settings
@@ -287,6 +290,9 @@ async function loadSettings() {
         applyShortsSpeed.checked = settings.videoSpeed.applyToShorts !== false;
         showRemainingTimeToggle.checked = settings.videoSpeed.showRemainingTime ?? false;
         theaterModeFeature.checked = settings.theaterMode.enabled;
+        autoplayFeature.checked = settings.autoplay.enabled;
+        autoplaySelect.value = settings.autoplay.value ? 'enabled' : 'disabled';
+        toggleContainer(autoplayContainer, autoplayFeature.checked);
         
         subtitlesToggle.checked = settings.subtitlesPreference.enabled;
         subtitlesPreferenceSelect.value = settings.subtitlesPreference.value;
@@ -384,6 +390,10 @@ async function saveSettings() {
         },
         theaterMode: {
             enabled: theaterModeFeature.checked
+        },
+        autoplay: {
+            enabled: autoplayFeature.checked,
+            value: autoplaySelect.value === 'enabled'
         },
         subtitlesPreference: {
             enabled: subtitlesToggle.checked,
@@ -626,6 +636,11 @@ function initEventListeners() {
     preventShortsLoopFeature.addEventListener('change', saveSettings);
     disableNumberShortcutsFeature.addEventListener('change', saveSettings);
     theaterModeFeature.addEventListener('change', saveSettings);
+    autoplayFeature.addEventListener('change', () => {
+        toggleContainer(autoplayContainer, autoplayFeature.checked);
+        saveSettings();
+    });
+    autoplaySelect.addEventListener('change', saveSettings);
     enableLogsFeature.addEventListener('change', saveSettings);
 
     durationRuleEnabled.addEventListener('change', saveSettings);

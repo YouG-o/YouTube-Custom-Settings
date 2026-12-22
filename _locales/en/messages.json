@@ -44,6 +44,21 @@
     "description": "Label for the default theater mode toggle"
   },
 
+  "featureAutoplay": {
+    "message": "Autoplay",
+    "description": "Label for the next-video autoplay setting"
+  },
+
+  "optionAutoplayEnabled": {
+    "message": "Always Enabled",
+    "description": "Option to enable next-video autoplay whenever a video loads"
+  },
+
+  "optionAutoplayDisabled": {
+    "message": "Always Disabled",
+    "description": "Option to disable next-video autoplay whenever a video loads"
+  },
+
   "featureSubtitles": {
     "message": "Subtitles",
     "description": "Title of the subtitles feature"

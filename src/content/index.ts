@@ -20,6 +20,7 @@ import { setupUrlObserver, setupVisibilityChangeListener } from './observers';
 import { injectFetchInterceptor, hideMembersOnlyVideos } from './memberVideos/MemberVideos';
 import { handleAudioTrack } from './audioTrack/AudioTrack';
 import { handleTheaterMode } from './theaterMode/TheaterMode';
+import { handleAutoplay } from './autoplay/Autoplay';
 import { hideShorts } from './Shorts/hideShorts';
 import { isIrrelevantIframe } from '../utils/navigation';
 
@@ -43,6 +44,7 @@ async function initializeFeatures() {
     //applyStoredSettings();
 
     initializeVideoPlayerListener();
+    if (currentSettings.autoplay.enabled) handleAutoplay();
 
     if(currentSettings.hideMembersOnlyVideos.enabled){
         injectFetchInterceptor();
@@ -66,7 +68,8 @@ function initializeVideoPlayerListener() {
         currentSettings?.volume?.enabled ||
         currentSettings?.audioTrack?.enabled ||
         currentSettings?.disableNumberShortcuts?.enabled ||
-        currentSettings?.theaterMode?.enabled
+        currentSettings?.theaterMode?.enabled ||
+        currentSettings?.autoplay?.enabled
     )) {
         setupVideoPlayerListener();
         videoPlayerListenerInitialized = true;
@@ -120,13 +123,16 @@ function applyStoredSettings() {
 browser.runtime.onMessage.addListener((message: unknown) => {
     if (isSettingsMessage(message)) {
         const theaterModeChanged = currentSettings?.theaterMode?.enabled !== message.settings.theaterMode?.enabled;
+        const previousAutoplay = currentSettings?.autoplay;
+        const nextAutoplay = message.settings.autoplay;
+        const autoplayChanged = previousAutoplay?.enabled !== nextAutoplay?.enabled ||
+            previousAutoplay?.value !== nextAutoplay?.value;
         // Update stored settings
         currentSettings = message.settings;
 
-        if (theaterModeChanged) {
-            initializeVideoPlayerListener();
-            handleTheaterMode();
-        }
+        if (theaterModeChanged || autoplayChanged) initializeVideoPlayerListener();
+        if (theaterModeChanged) handleTheaterMode();
+        if (autoplayChanged) handleAutoplay();
         
         // Apply new settings
         applyStoredSettings();
