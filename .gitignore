@@ -42,5 +42,6 @@ web-ext-artifacts/
 reviewer-source*.zip
 /reviewer-source
 
-# GitHub Copilot instructions
-.github/copilot-instructions.md
+# LLM instructions files
+.github/COPILOT-INSTRUCTIONS.md
+AGENTS.md

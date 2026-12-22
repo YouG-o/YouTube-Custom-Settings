@@ -15,6 +15,7 @@ import { handleAudioNormalizer } from "../content/audionormalizer/AudioNormalize
 import { handleVolume } from "../content/volume/Volume";
 import { handleAudioTrack } from "../content/audioTrack/AudioTrack";
 import { handleDisableNumberShortcuts } from "../content/disableNumberShortcuts/DisableNumberShortcuts";
+import { handleTheaterMode } from "../content/theaterMode/TheaterMode";
 
 
 function applyVideoPlayerSettings(): void {
@@ -25,6 +26,7 @@ function applyVideoPlayerSettings(): void {
     currentSettings?.volume.enabled && handleVolume();
     currentSettings?.audioTrack.enabled && handleAudioTrack();
     handleDisableNumberShortcuts();
+    handleTheaterMode();
 }
 
 function applySubtitlesPreference(): void {

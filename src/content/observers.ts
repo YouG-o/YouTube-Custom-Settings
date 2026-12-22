@@ -67,8 +67,8 @@ export function setupVideoPlayerListener() {
     }, true);
 
     document.addEventListener('yt-navigate-finish', () => {
-    document.querySelectorAll('video').forEach(v => {
-        (v as any).srcValue = '';
+        document.querySelectorAll('video').forEach(v => {
+            (v as any).srcValue = '';
         });
         coreLog('yt-navigate-finish: reset srcValue');
     });

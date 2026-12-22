@@ -19,6 +19,7 @@ import { handleVolume } from './volume/Volume';
 import { setupUrlObserver, setupVisibilityChangeListener } from './observers';
 import { injectFetchInterceptor, hideMembersOnlyVideos } from './memberVideos/MemberVideos';
 import { handleAudioTrack } from './audioTrack/AudioTrack';
+import { handleTheaterMode } from './theaterMode/TheaterMode';
 import { hideShorts } from './Shorts/hideShorts';
 import { isIrrelevantIframe } from '../utils/navigation';
 
@@ -64,7 +65,8 @@ function initializeVideoPlayerListener() {
         currentSettings?.audioNormalizer.enabled ||
         currentSettings?.volume?.enabled ||
         currentSettings?.audioTrack?.enabled ||
-        currentSettings?.disableNumberShortcuts?.enabled
+        currentSettings?.disableNumberShortcuts?.enabled ||
+        currentSettings?.theaterMode?.enabled
     )) {
         setupVideoPlayerListener();
         videoPlayerListenerInitialized = true;
@@ -117,8 +119,14 @@ function applyStoredSettings() {
 // Message handler for settings updates
 browser.runtime.onMessage.addListener((message: unknown) => {
     if (isSettingsMessage(message)) {
+        const theaterModeChanged = currentSettings?.theaterMode?.enabled !== message.settings.theaterMode?.enabled;
         // Update stored settings
         currentSettings = message.settings;
+
+        if (theaterModeChanged) {
+            initializeVideoPlayerListener();
+            handleTheaterMode();
+        }
         
         // Apply new settings
         applyStoredSettings();

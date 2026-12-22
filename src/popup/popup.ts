@@ -44,6 +44,7 @@ const volumeContainer = document.getElementById('volumeContainer') as HTMLDivEle
 const hideShortsFeature = document.getElementById('hideShortsFeature') as HTMLInputElement;
 const preventShortsLoopFeature = document.getElementById('preventShortsLoopFeature') as HTMLInputElement;
 const disableNumberShortcutsFeature = document.getElementById('disableNumberShortcutsFeature') as HTMLInputElement;
+const theaterModeFeature = document.getElementById('theaterModeFeature') as HTMLInputElement;
 const enableLogsFeature = document.getElementById('enableLogsFeature') as HTMLInputElement;
 
 // Custom settings
@@ -285,6 +286,7 @@ async function loadSettings() {
         toggleContainer(videoSpeedContainer, videoSpeedFeature.checked);
         applyShortsSpeed.checked = settings.videoSpeed.applyToShorts !== false;
         showRemainingTimeToggle.checked = settings.videoSpeed.showRemainingTime ?? false;
+        theaterModeFeature.checked = settings.theaterMode.enabled;
         
         subtitlesToggle.checked = settings.subtitlesPreference.enabled;
         subtitlesPreferenceSelect.value = settings.subtitlesPreference.value;
@@ -379,6 +381,9 @@ async function saveSettings() {
             durationRuleEnabled: durationRuleEnabled.checked,
             durationRuleType: durationRuleType.value as 'greater' | 'less',
             durationRuleMinutes: parseInt(durationRuleMinutes.value, 10)
+        },
+        theaterMode: {
+            enabled: theaterModeFeature.checked
         },
         subtitlesPreference: {
             enabled: subtitlesToggle.checked,
@@ -620,6 +625,7 @@ function initEventListeners() {
     hideShortsFeature.addEventListener('change', saveSettings);
     preventShortsLoopFeature.addEventListener('change', saveSettings);
     disableNumberShortcutsFeature.addEventListener('change', saveSettings);
+    theaterModeFeature.addEventListener('change', saveSettings);
     enableLogsFeature.addEventListener('change', saveSettings);
 
     durationRuleEnabled.addEventListener('change', saveSettings);

@@ -12,7 +12,8 @@ const scripts = [
   'audionormalizer/AudioNormalizerScript.js',
   'volume/VolumeScript.js',
   'memberVideos/MembersFetchInterceptorScript.ts',
-  'audioTrack/AudioTrackScript.js'
+  'audioTrack/AudioTrackScript.js',
+  'theaterMode/TheaterModeScript.js'
 ];
 
 if (!fs.existsSync(outDir)) {

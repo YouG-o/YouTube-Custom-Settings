@@ -39,6 +39,11 @@
     "description": "Tooltip explaining the video speed feature"
   },
 
+  "featureTheaterMode": {
+    "message": "Theater Mode by Default",
+    "description": "Label for the default theater mode toggle"
+  },
+
   "featureSubtitles": {
     "message": "Subtitles",
     "description": "Title of the subtitles feature"

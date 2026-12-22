@@ -56,6 +56,7 @@ export interface AudioNormalizerSetting extends FeatureSetting<string> {
 export interface ExtensionSettings {
     videoQuality: FeatureSetting<string>;
     videoSpeed: SpeedSetting;
+    theaterMode: ToggleSetting;
     subtitlesPreference: SubtitlesPreferenceSetting;
     audioNormalizer: AudioNormalizerSetting;
     volume: VolumeSetting;

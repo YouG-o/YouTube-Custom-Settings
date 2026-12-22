@@ -28,6 +28,9 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
         durationRuleType: 'less',
         durationRuleMinutes: 5
     },
+    theaterMode: {
+        enabled: false
+    },
     subtitlesPreference: {
         enabled: false,
         value: 'original',
