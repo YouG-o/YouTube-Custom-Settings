@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-22
+
 ### Added
 - Added a Theater Mode by Default toggle in the popup and settings page. Disabled by default.
 - Added an Autoplay setting in the popup and settings page, with Always Enabled and Always Disabled options for the next video. The setting is off by default.
@@ -187,7 +189,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 *Note: This changelog was introduced in version 1.2.12. For earlier version history, please refer to the [GitHub releases](https://github.com/YouG-o/YouTube_Custom_Settings/releases).*
 
-[Unreleased]: https://github.com/YouG-o/YouTube_Custom_Settings/compare/v1.15.0...HEAD
+[Unreleased]: https://github.com/YouG-o/YouTube_Custom_Settings/compare/v1.16.0...HEAD
+[1.16.0]: https://github.com/YouG-o/YouTube_Custom_Settings/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/YouG-o/YouTube_Custom_Settings/compare/v1.14.1...v1.15.0
 [1.14.1]: https://github.com/YouG-o/YouTube_Custom_Settings/compare/v1.14.0...v1.14.1
 [1.14.0]: https://github.com/YouG-o/YouTube_Custom_Settings/compare/v1.13.2...v1.14.0
